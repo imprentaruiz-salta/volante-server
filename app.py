@@ -117,8 +117,8 @@ def imprenta_ruiz():
     """Página pública de Impresiones Ruiz, con preview al compartir el enlace."""
     html = render_template("ruiz.html")
     # Keep the detailed price list synchronized with approved A4 rates.
-    html = html.replace("Impresión color A4</span><b>$500 ARS</b>", "Impresión color A4</span><b>$1.500 ARS</b>")
-    html = html.replace("Blanco y negro A4</span><b>$500 ARS</b>", "Blanco y negro A4</span><b>$1.000 ARS</b>")
+    html = html.replace("Impresión color A4</span><b>$500 ARS</b>", "Impresión color A4</span><b>$2.000 ARS</b>")
+    html = html.replace("Blanco y negro A4</span><b>$500 ARS</b>", "Blanco y negro A4</span><b>$2.000 ARS</b>")
     html = html.replace("A4 autoadhesivo · por hoja</span><b>$7.500 ARS</b>", "A4 autoadhesivo fotográfico · por hoja</span><b>$10.000 ARS</b>")
     # This page must not expose the separate real-estate catalog; keep the remaining catalog cards intact.
     html = re.sub(r'<a\b[^>]*href=["\'][^"\']*fleming[^"\']*["\'][^>]*>.*?</a>', '', html, flags=re.I | re.S)
@@ -148,7 +148,7 @@ def imprenta_ruiz():
         track_end += len(track_end_marker)
         three_slide_carousel = '''<div class="price-track" data-three-slides="polaroid">
 <!-- El cuarto casillero muestra los precios especiales por volumen de volantes. -->
-<div class="price-slide"><article class="price-card"><div class="price-icon blue">🖨️</div><div class="price-info"><h2>Impresión color</h2><strong>$1.500 ARS</strong><small>por faz</small></div></article><article class="price-card"><div class="price-icon pink">📄</div><div class="price-info"><h2>Blanco y negro</h2><strong>$1.000 ARS</strong><small>por faz</small></div></article><article class="price-card"><div class="price-icon yellow">🔩</div><div class="price-info"><h2>Anillado</h2><strong>$4.000 ARS</strong><small>todos</small></div></article><article class="price-card"><div class="price-icon purple">🏷️</div><div class="price-info"><h2>A4 autoadhesivo</h2><strong>$10.000 ARS</strong><small>por hoja</small></div></article></div>
+<div class="price-slide"><article class="price-card"><div class="price-icon blue">🖨️</div><div class="price-info"><h2>Impresión color</h2><strong>$2.000 ARS</strong><small>por faz</small></div></article><article class="price-card"><div class="price-icon pink">📄</div><div class="price-info"><h2>Blanco y negro</h2><strong>$2.000 ARS</strong><small>por faz</small></div></article><article class="price-card"><div class="price-icon yellow">🔩</div><div class="price-info"><h2>Anillado</h2><strong>$4.000 ARS</strong><small>todos</small></div></article><article class="price-card"><div class="price-icon purple">🏷️</div><div class="price-info"><h2>A4 autoadhesivo</h2><strong>$10.000 ARS</strong><small>por hoja</small></div></article></div>
 <div class="price-slide"><button class="price-card mitsubishi-card" type="button" onclick="document.getElementById('precios-mitsubishi').classList.add('open')"><div class="price-icon purple">🖼️</div><div class="price-info"><h2>Fotos Mitsubishi</h2><strong>Ver precios</strong><small>tocá para ver precios</small></div></button><button class="price-card inkjet-card" type="button" onclick="document.getElementById('precios-inkjet').classList.add('open')"><div class="price-icon blue">🖨️</div><div class="price-info"><h2>Fotos Inkjet</h2><strong>Ver precios</strong><small>tocá para ver precios</small></div></button><button class="price-card kodak-card" type="button" onclick="document.getElementById('precios-kodak').classList.add('open')"><div class="price-icon pink">📷</div><div class="price-info"><h2>Fotos Kodak</h2><strong>Ver precios</strong><small>tocá para ver precios</small></div></button><button class="price-card polaroid-card" type="button" onclick="document.getElementById('precios-polaroid').classList.add('open')"><div class="price-icon orange">🖼️</div><div class="price-info"><h2>Fotos Polaroid</h2><strong>Ver precios</strong><small>individual · packs</small></div></button></div>
 <div class="price-slide services-slide"><button class="price-card web-work-card" type="button" onclick="document.getElementById('trabajos-web').classList.add('open')"><div class="price-icon blue">🌐</div><div class="price-info"><h2>Catálogos digitales</h2><strong>Ver catálogos</strong><small>5 páginas interactivas</small></div></button><button class="price-card books-card" type="button" onclick="document.getElementById('rulitoPricesModal').classList.add('is-open')"><div class="price-icon purple">📚</div><div class="price-info"><h2>Libros PDF</h2><strong>Desde $800 ARS</strong><small>B/N · color · anillado</small></div></button><button class="price-card plastificado-card" type="button" onclick="document.getElementById('precios-plastificado').classList.add('open')"><div class="price-icon yellow">🧊</div><div class="price-info"><h2>Plastificado</h2><strong>Ver precios</strong><small>6,7×9,8 · 7,6×11 · A4 · Oficio · A3</small></div></button><button class="price-card almanaques-card" type="button" onclick="document.getElementById('precios-almanaques').classList.add('open')"><div class="price-icon orange">📅</div><div class="price-info"><h2>Almanaques</h2><strong>Ver precios</strong><small>tocá para ver precios</small></div></button><button class="price-card tira-card" type="button" onclick="document.getElementById('precios-tira').classList.add('open')"><div class="price-icon pink">🎞️</div><div class="price-info"><h2>Tira de 4 fotos</h2><strong>$7.500 ARS</strong><small>7×19 cm vertical</small></div></button></div>
 <div class="price-slide"><button class="price-card flyer-price-card" type="button" onclick="document.getElementById('precios-volantes').classList.add('open')"><div class="price-icon blue">📄</div><div class="price-info"><h2>Volantes</h2><strong>$180 ARS / $170 ARS c/u</strong><small>500 / 1.000 unidades · tocá para ver precios</small></div></button><button class="price-card card-price-card" type="button" onclick="document.getElementById('precios-tarjetas').classList.add('open')"><div class="price-icon pink">💳</div><div class="price-info"><h2>Tarjetas 5×8 cm</h2><strong>$45.000 ARS / $80.000 ARS</strong><small>50 / 100 u · tocá para ver características</small></div></button></div></div><div class="dots"><i></i><i></i><i></i><i></i></div>'''
@@ -273,14 +273,14 @@ def imprenta_ruiz():
 <div class="rulito-prices-modal" id="rulitoPricesModal" role="dialog" aria-modal="true" aria-labelledby="rulitoPricesTitle">
   <div class="rulito-prices-card"><button class="rulito-price-close" type="button" data-rulito-close>Cerrar ✕</button><h2 id="rulitoPricesTitle">🧾 Precios de Impresiones Ruiz</h2><p>Estos son los precios actuales. Si necesitás otro trabajo, preguntame.</p>
     <div class="rulito-price-grid">
-      <div class="rulito-price-group"><h3>Impresiones</h3><p>Color: <b>$1.500 ARS</b> por faz</p><p>Blanco y negro: <b>$1.000 ARS</b> por faz<p>Anillado: <b>$4.000 ARS</b></p><p>A4 autoadhesivo: <b>$10.000 ARS</b></p></div>
+      <div class="rulito-price-group"><h3>Impresiones</h3><p>Color: <b>$2.000 ARS</b> por faz</p><p>Blanco y negro: <b>$2.000 ARS</b> por faz<p>Anillado: <b>$4.000 ARS</b></p><p>A4 autoadhesivo: <b>$10.000 ARS</b></p></div>
       <div class="rulito-price-group"><h3>Libros PDF</h3><p>B/N: <b>$800 ARS</b> por faz</p><p>Color: <b>$1.100 ARS</b> por faz</p><p>Anillado: <b>$4.000 ARS</b></p><p>Más de 5 ejemplares: precio especial</p></div>
       <div class="rulito-price-group"><h3>Fotos Mitsubishi · térmica premium</h3><p>Térmica premium · alta durabilidad; con buen cuidado, tus recuerdos pueden acompañar generaciones.</p><p>10×15: <b>$7.000 ARS</b> · 13×18: <b>$8.000 ARS</b></p><p>15×15: <b>$8.000 ARS</b> · 15×20: <b>$10.500 ARS</b></p><p>20×30: <b>$25.000 ARS</b> · A4: <b>$21.500 ARS</b></p></div>
       <div class="rulito-price-group"><h3>Fotos Inkjet · opción económica</h3><p>Opción económica no térmica · para uso temporal; la imagen puede perder calidad con el tiempo, sobre todo con luz, sol o humedad.</p><p>10×15: <b>$4.000 ARS</b> · 13×18: <b>$4.500 ARS</b></p><p>15×15: <b>$4.500 ARS</b> · 15×20: <b>$5.000 ARS</b></p><p>A4: <b>$7.500 ARS</b></p></div>
       <div class="rulito-price-group"><h3>Fotos Kodak · térmica premium</h3><p>Térmica premium · alta durabilidad; con buen cuidado, tus recuerdos pueden acompañar generaciones.</p><p>10×15: <b>$7.500 ARS</b> · 15×15: <b>$9.500 ARS</b></p><p>15×20: <b>$10.500 ARS</b></p></div>
       <div class="rulito-price-group"><h3>Polaroid Mitsubishi</h3><p>Individual: <b>$4.000 ARS</b></p><p>Pack de 4: <b>$12.000 ARS</b></p><p>Pack de 10: <b>$25.000 ARS</b></p><p>Medida: 8,5×10,5 cm</p></div>
       <div class="rulito-price-group"><h3>Almanaques</h3><p>5×8: <b>$2.500 ARS</b> · 9×6: <b>$3.000 ARS</b></p><p>A4: <b>$7.500 ARS</b> · A3: <b>$15.000 ARS</b> · A3+: <b>$18.000 ARS</b></p></div>
-      <div class="rulito-price-group"><h3>Plastificado</h3><p>6,7×9,8 cm: <b>$2.000 ARS</b></p><p>7,6×11 cm: <b>$2.500 ARS</b></p><p>A4: <b>$4.000 ARS</b></p><p>Oficio: <b>$5.000 ARS</b></p><p>A3: <b>$7.500 ARS</b></p><p>Tira vertical de 4 fotos: <b>$7.500 ARS</b> · 7×19 cm</p><p>Diseños web: consultar según proyecto.</p></div>
+      <div class="rulito-price-group"><h3>Plastificado</h3><p>6,7×9,8 cm: <b>$1.500 ARS</b></p><p>7,6×11 cm: <b>$1.800 ARS</b></p><p>A4: <b>$3.000 ARS</b></p><p>Oficio: <b>$3.000 ARS</b></p><p>A3: <b>$5.000 ARS</b></p><p>Tira vertical de 4 fotos: <b>$7.500 ARS</b> · 7×19 cm</p><p>Diseños web: consultar según proyecto.</p></div>
     </div>
   </div>
 </div>
@@ -367,11 +367,11 @@ def imprenta_ruiz():
     '📅 Almanaque A4: $7.500 ARS',
     '📅 Almanaque A3: $15.000 ARS',
     '📅 Almanaque A3+: $18.000 ARS',
-    '🧊 Plastificado 6,7×9,8 cm: $2.000 ARS',
-    '🧊 Plastificado 7,6×11 cm: $2.500 ARS',
-    '🧊 Plastificado A4: $4.000 ARS',
-    '🧊 Plastificado Oficio: $5.000 ARS',
-    '🧊 Plastificado A3: $7.500 ARS',
+    '🧊 Plastificado 6,7×9,8 cm: $1.500 ARS',
+    '🧊 Plastificado 7,6×11 cm: $1.800 ARS',
+    '🧊 Plastificado A4: $3.000 ARS',
+    '🧊 Plastificado Oficio: $3.000 ARS',
+    '🧊 Plastificado A3: $5.000 ARS',
     '🎞️ Tira vertical de 4 fotos: $7.500 ARS · 7×19 cm',
     '💻 Diseños web: consultar'
   ];
@@ -440,7 +440,7 @@ def imprenta_ruiz():
       <section class="price-group"><h2>📷 Fotos Inkjet · opción económica</h2><small>Opción económica no térmica · para uso temporal; la imagen puede perder calidad con el tiempo, sobre todo con luz, sol o humedad.</small><div class="price-list"><p><span>10×15 cm</span><b>$4.000</b></p><p><span>13×18 cm</span><b>$4.500</b></p><p><span>15×15 cm</span><b>$4.500</b></p><p><span>15×20 cm</span><b>$5.000</b></p><p><span>A4</span><b>$7.500</b></p></div></section>
       <section class="price-group"><h2>📷 Fotos Kodak · térmica premium</h2><small>Térmica premium · alta durabilidad; con buen cuidado, tus recuerdos pueden acompañar generaciones.</small><div class="price-list"><p><span>10×15 cm</span><b>$7.500</b></p><p><span>15×15 cm</span><b>$9.500</b></p><p><span>15×20 cm</span><b>$10.500</b></p></div></section>
       <section class="price-group"><h2>🖼️ Polaroid Mitsubishi · 8,5×10,5 cm</h2><div class="price-list"><p><span>Individual</span><b>$4.000</b></p><p><span>Pack de 4</span><b>$12.000</b></p><p><span>Pack de 10</span><b>$25.000</b></p></div></section>
-      <section class="price-group"><h2>🧊 Plastificado · por hoja</h2><div class="price-list"><p><span>6,7×9,8 cm</span><b>$2.000</b></p><p><span>7,6×11 cm</span><b>$2.500</b></p><p><span>A4</span><b>$4.000</b></p><p><span>Oficio</span><b>$5.000</b></p><p><span>A3</span><b>$7.500</b></p></div></section>
+      <section class="price-group"><h2>🧊 Plastificado · por hoja</h2><div class="price-list"><p><span>6,7×9,8 cm</span><b>$1.500</b></p><p><span>7,6×11 cm</span><b>$1.800</b></p><p><span>A4</span><b>$3.000</b></p><p><span>Oficio</span><b>$3.000</b></p><p><span>A3</span><b>$5.000</b></p></div></section>
       <section class="price-group"><h2>📅 Almanaques · por unidad, diseño preparado</h2><div class="price-list"><p><span>5×8 cm</span><b>$2.500</b></p><p><span>9×6 cm</span><b>$3.000</b></p><p><span>A4</span><b>$7.500</b></p><p><span>A3</span><b>$15.000</b></p><p><span>A3+</span><b>$18.000</b></p></div></section>
       <section class="price-group"><h2>🎞️ Tira de 4 fotos · aprox. 7×19 cm</h2><div class="price-list"><p><span>1 tira</span><b>$7.500</b></p><p><span>2 tiras</span><b>$10.000</b></p><p><span>Diseño especial</span><b>$7.500</b></p></div></section>
       <section class="price-group"><h2>📄 Volantes</h2><div class="price-list"><p><span>500 unidades · $180 c/u</span><b>$90.000</b></p><p><span>1.000 unidades · $170 c/u</span><b>$170.000</b></p></div></section>
@@ -505,9 +505,6 @@ def imprenta_ruiz():
     html = html.replace('<footer class="visit-counter"', horario_visitas + '<footer class="visit-counter"', 1)
     html = html.replace('<span>Visitas a la página</span>', '<span>Visitas registradas · hoy / total</span>', 1)
     html = html.replace('alt="Contador de visitas: hoy y total"', 'alt="Visitas registradas hoy y visitas acumuladas"', 1)
-    # Precios A4 por faz aprobados por el titular el 01/01/2027; las demás tarifas no cambian.
-    html = html.replace("Impresión color A4</span><b>$2.000 ARS</b>", "Impresión color A4</span><b>$1.500 ARS</b>")
-    html = html.replace("Blanco y negro A4</span><b>$2.000 ARS</b>", "Blanco y negro A4</span><b>$1.000 ARS</b>")
     return html.replace("</head>", social_preview + "</head>", 1)
 
 
@@ -1156,6 +1153,7 @@ def _quote_catalog_item(description, quantity, supplied_unit):
     # Evita que una descripción adicional termine cotizada como trabajo más barato.
     allowed = {
         "impresión a4 blanco y negro por faz", "impresión a4 color por faz",
+        "plastificado 6,7x9,8 cm", "plastificado 7,6x11 cm", "plastificado a4", "plastificado oficio", "plastificado a3",
         "anillado", "a4 autoadhesivo fotográfico", "volantes", "tarjetas personales", "libro pdf blanco y negro por faz", "libro pdf color por faz",
         *{f"foto mitsubishi {size}" for size in ("10x15", "13x18", "15x15", "15x20", "20x30", "a4")},
         *{f"foto kodak {size}" for size in ("10x15", "15x15", "15x20")},
@@ -1165,6 +1163,9 @@ def _quote_catalog_item(description, quantity, supplied_unit):
         raise ValueError("Servicio no disponible para cotización automática; consultá con Impresiones Ruiz.")
     if text.startswith("libro pdf"):
         raise ValueError("Los libros PDF y descuentos por volumen requieren confirmación de Impresiones Ruiz.")
+    if text.startswith("plastificado "):
+        prices = {"plastificado 6,7x9,8 cm": 1500.0, "plastificado 7,6x11 cm": 1800.0, "plastificado a4": 3000.0, "plastificado oficio": 3000.0, "plastificado a3": 5000.0}
+        return qty, prices[text]
     # Productos vendidos por paquete o volumen publicado.
     if "volante" in text:
         if qty == 500:
@@ -1236,7 +1237,7 @@ def _quote_catalog_item(description, quantity, supplied_unit):
         raise ValueError("No hay precio publicado para el tamaño de almanaque indicado; consultá antes de presupuestar.")
     if "plastific" in text:
         normalized_text = text.replace(" ", "")
-        for size, price in {"6,7x9,8": 2000, "7,6x11": 2500, "a4": 4000, "oficio": 5000, "a3": 7500}.items():
+        for size, price in {"6,7x9,8": 1500, "7,6x11": 1800, "a4": 3000, "oficio": 3000, "a3": 5000}.items():
             if size in normalized_text or size.replace(",", ".") in normalized_text:
                 return qty, float(price)
         raise ValueError("No hay precio publicado para ese tamaño de plastificado; consultá antes de presupuestar.")
