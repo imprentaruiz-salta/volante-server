@@ -280,7 +280,7 @@ def imprenta_ruiz():
       <div class="rulito-price-group"><h3>Fotos Kodak · térmica premium</h3><p>Térmica premium · alta durabilidad; con buen cuidado, tus recuerdos pueden acompañar generaciones.</p><p>10×15: <b>$7.500 ARS</b> · 15×15: <b>$9.500 ARS</b></p><p>15×20: <b>$10.500 ARS</b></p></div>
       <div class="rulito-price-group"><h3>Polaroid Mitsubishi</h3><p>Individual: <b>$4.000 ARS</b></p><p>Pack de 4: <b>$12.000 ARS</b></p><p>Pack de 10: <b>$25.000 ARS</b></p><p>Medida: 8,5×10,5 cm</p></div>
       <div class="rulito-price-group"><h3>Almanaques</h3><p>5×8: <b>$2.500 ARS</b> · 9×6: <b>$3.000 ARS</b></p><p>A4: <b>$7.500 ARS</b> · A3: <b>$15.000 ARS</b> · A3+: <b>$18.000 ARS</b></p></div>
-      <div class="rulito-price-group"><h3>Plastificado</h3><p>6,7×9,8 cm: <b>$1.500 ARS</b></p><p>7,6×11 cm: <b>$1.800 ARS</b></p><p>A4: <b>$3.000 ARS</b></p><p>Oficio: <b>$3.000 ARS</b></p><p>A3: <b>$5.000 ARS</b></p><p>Tira vertical de 4 fotos: <b>$7.500 ARS</b> · 7×19 cm</p><p>Diseños web: consultar según proyecto.</p></div>
+      <div class="rulito-price-group"><h3>Plastificado</h3><p>6,7×9,8 cm: <b>$1.500 ARS</b></p><p>7,6×11 cm: <b>$1.800 ARS</b></p><p>A4: <b>$2.500 ARS</b></p><p>Oficio: <b>$2.500 ARS</b></p><p>A3: <b>$4.500 ARS</b></p><p>Tira vertical de 4 fotos: <b>$7.500 ARS</b> · 7×19 cm</p><p>Diseños web: consultar según proyecto.</p></div>
     </div>
   </div>
 </div>
@@ -369,9 +369,9 @@ def imprenta_ruiz():
     '📅 Almanaque A3+: $18.000 ARS',
     '🧊 Plastificado 6,7×9,8 cm: $1.500 ARS',
     '🧊 Plastificado 7,6×11 cm: $1.800 ARS',
-    '🧊 Plastificado A4: $3.000 ARS',
-    '🧊 Plastificado Oficio: $3.000 ARS',
-    '🧊 Plastificado A3: $5.000 ARS',
+    '🧊 Plastificado A4: $2.500 ARS',
+    '🧊 Plastificado Oficio: $2.500 ARS',
+    '🧊 Plastificado A3: $4.500 ARS',
     '🎞️ Tira vertical de 4 fotos: $7.500 ARS · 7×19 cm',
     '💻 Diseños web: consultar'
   ];
@@ -440,7 +440,7 @@ def imprenta_ruiz():
       <section class="price-group"><h2>📷 Fotos Inkjet · opción económica</h2><small>Opción económica no térmica · para uso temporal; la imagen puede perder calidad con el tiempo, sobre todo con luz, sol o humedad.</small><div class="price-list"><p><span>10×15 cm</span><b>$4.000</b></p><p><span>13×18 cm</span><b>$4.500</b></p><p><span>15×15 cm</span><b>$4.500</b></p><p><span>15×20 cm</span><b>$5.000</b></p><p><span>A4</span><b>$7.500</b></p></div></section>
       <section class="price-group"><h2>📷 Fotos Kodak · térmica premium</h2><small>Térmica premium · alta durabilidad; con buen cuidado, tus recuerdos pueden acompañar generaciones.</small><div class="price-list"><p><span>10×15 cm</span><b>$7.500</b></p><p><span>15×15 cm</span><b>$9.500</b></p><p><span>15×20 cm</span><b>$10.500</b></p></div></section>
       <section class="price-group"><h2>🖼️ Polaroid Mitsubishi · 8,5×10,5 cm</h2><div class="price-list"><p><span>Individual</span><b>$4.000</b></p><p><span>Pack de 4</span><b>$12.000</b></p><p><span>Pack de 10</span><b>$25.000</b></p></div></section>
-      <section class="price-group"><h2>🧊 Plastificado · por hoja</h2><div class="price-list"><p><span>6,7×9,8 cm</span><b>$1.500</b></p><p><span>7,6×11 cm</span><b>$1.800</b></p><p><span>A4</span><b>$3.000</b></p><p><span>Oficio</span><b>$3.000</b></p><p><span>A3</span><b>$5.000</b></p></div></section>
+      <section class="price-group"><h2>🧊 Plastificado · por hoja</h2><div class="price-list"><p><span>6,7×9,8 cm</span><b>$1.500</b></p><p><span>7,6×11 cm</span><b>$1.800</b></p><p><span>A4</span><b>$2.500</b></p><p><span>Oficio</span><b>$2.500</b></p><p><span>A3</span><b>$4.500</b></p></div></section>
       <section class="price-group"><h2>📅 Almanaques · por unidad, diseño preparado</h2><div class="price-list"><p><span>5×8 cm</span><b>$2.500</b></p><p><span>9×6 cm</span><b>$3.000</b></p><p><span>A4</span><b>$7.500</b></p><p><span>A3</span><b>$15.000</b></p><p><span>A3+</span><b>$18.000</b></p></div></section>
       <section class="price-group"><h2>🎞️ Tira de 4 fotos · aprox. 7×19 cm</h2><div class="price-list"><p><span>1 tira</span><b>$7.500</b></p><p><span>2 tiras</span><b>$10.000</b></p><p><span>Diseño especial</span><b>$7.500</b></p></div></section>
       <section class="price-group"><h2>📄 Volantes</h2><div class="price-list"><p><span>500 unidades · $180 c/u</span><b>$90.000</b></p><p><span>1.000 unidades · $170 c/u</span><b>$170.000</b></p></div></section>
@@ -1164,7 +1164,7 @@ def _quote_catalog_item(description, quantity, supplied_unit):
     if text.startswith("libro pdf"):
         raise ValueError("Los libros PDF y descuentos por volumen requieren confirmación de Impresiones Ruiz.")
     if text.startswith("plastificado "):
-        prices = {"plastificado 6,7x9,8 cm": 1500.0, "plastificado 7,6x11 cm": 1800.0, "plastificado a4": 3000.0, "plastificado oficio": 3000.0, "plastificado a3": 5000.0}
+        prices = {"plastificado 6,7x9,8 cm": 1500.0, "plastificado 7,6x11 cm": 1800.0, "plastificado a4": 2500.0, "plastificado oficio": 2500.0, "plastificado a3": 4500.0}
         return qty, prices[text]
     # Productos vendidos por paquete o volumen publicado.
     if "volante" in text:
