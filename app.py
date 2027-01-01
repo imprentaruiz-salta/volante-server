@@ -17,6 +17,7 @@ import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
+import math
 from PIL import Image
 from werkzeug.utils import secure_filename
 from flask import Flask, request, jsonify, render_template, send_file, redirect, url_for
@@ -404,29 +405,32 @@ def imprenta_ruiz():
 '''
     quote_ui = '''
 <style>
-.belen-quote-open{display:block;width:100%;margin-top:7px;border:0;border-radius:9px;background:#1565c0;color:#fff;padding:8px 6px;font:800 11px Arial;cursor:pointer}
-.quote-modal{display:none;position:fixed;inset:0;z-index:110;background:rgba(3,16,36,.84);align-items:center;justify-content:center;padding:12px;font-family:Arial,sans-serif}.quote-modal.is-open{display:flex}.quote-card{position:relative;width:min(620px,96vw);max-height:94vh;overflow:auto;border-radius:20px;background:#fff;color:#071b3b;padding:20px;box-shadow:0 20px 60px #0009}.quote-card h2{margin:0 42px 5px 0;font-size:22px}.quote-card>p{margin:0 0 14px;color:#526579;font-size:13px;font-weight:700}.quote-close{position:absolute;right:12px;top:10px;border:0;border-radius:10px;background:#071b3b;color:#fff;padding:7px 10px;font-weight:900;cursor:pointer}.quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quote-field{display:flex;flex-direction:column;gap:4px}.quote-field.full{grid-column:1/-1}.quote-field label{font-size:12px;font-weight:900}.quote-field input,.quote-field textarea{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:9px;font:600 13px Arial;color:#071b3b}.quote-field textarea{min-height:55px;resize:vertical}.quote-items{margin-top:14px}.quote-items h3{margin:0 0 7px;font-size:14px}.quote-row{display:grid;grid-template-columns:minmax(0,1fr) 76px 105px 30px;gap:6px;margin-bottom:7px}.quote-row input{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:8px;font:600 12px Arial}.quote-remove{border:0;border-radius:8px;background:#fee2e2;color:#991b1b;font-weight:900;cursor:pointer}.quote-add{border:1px solid #8bc5cc;border-radius:9px;background:#f2fbfb;color:#17606a;padding:7px 10px;font-weight:900;cursor:pointer}.quote-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.quote-submit{border:0;border-radius:10px;background:#25b463;color:#fff;padding:10px 14px;font-weight:900;cursor:pointer}.quote-result{display:none;margin-top:13px;padding:11px;border-radius:11px;background:#e9f8ef;color:#14532d;font-size:13px;font-weight:800}.quote-result.is-visible{display:block}.quote-result a{color:#075fa8}.quote-wa{display:inline-block;margin-top:8px;border-radius:9px;background:#25b463;color:#fff;text-decoration:none;padding:8px 10px;font-size:12px}
-@media(max-width:620px){.quote-card{padding:16px}.quote-grid{grid-template-columns:1fr}.quote-field.full{grid-column:auto}.quote-row{grid-template-columns:minmax(0,1fr) 62px 90px 28px}.quote-row input{font-size:11px}.quote-actions button{flex:1}}
+.quote-modal{display:none;position:fixed;inset:0;z-index:5000;background:rgba(3,16,36,.84);align-items:center;justify-content:center;padding:12px;font-family:Arial,sans-serif}.quote-modal.is-open{display:flex}.quote-card{position:relative;width:min(620px,96vw);max-height:90vh;overflow:auto;border-radius:18px;background:#fff;color:#071b3b;padding:20px}.quote-card h2{margin:0 45px 8px 0;font-size:21px}.quote-card p{color:#30465f;font-size:14px;line-height:1.4}.quote-close{position:absolute;right:12px;top:10px;border:0;border-radius:8px;background:#071b3b;color:white;padding:9px}.quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quote-field{display:flex;flex-direction:column;gap:5px}.quote-field.full{grid-column:1/-1}.quote-field label,.quote-row label{font-size:13px;font-weight:bold}.quote-card input,.quote-card textarea,.quote-card select{width:100%;box-sizing:border-box;border:1px solid #8799ad;border-radius:8px;padding:10px;color:#071b3b;background:white;font:14px Arial}.quote-row{display:grid;grid-template-columns:1fr 96px 42px;gap:7px;align-items:end;margin:10px 0}.quote-row div{min-width:0}.quote-remove,.quote-add,.quote-submit{padding:11px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}.quote-remove{background:#fee2e2;color:#991b1b}.quote-add{background:#d8edf0;color:#084b57}.quote-submit{background:#08713a;color:white;margin-top:14px}.quote-result{margin-top:12px;padding:12px;background:#eef5fc;color:#102b4b;border-radius:9px;line-height:1.45}.quote-result:empty{display:none}.quote-result a{color:#004c91;font-weight:bold}.quote-error{color:#a31717}.quote-hint{font-size:12px;color:#334}.quote-unsupported{color:#8f1919;font-weight:bold}@media(max-width:620px){.quote-grid{grid-template-columns:1fr}.quote-field.full{grid-column:auto}.quote-row{grid-template-columns:minmax(0,1fr) 78px 38px}.quote-card{padding:15px}}
 </style>
-<div class="quote-modal" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
-  <div class="quote-card"><button class="quote-close" type="button" id="quoteClose">Cerrar ✕</button><h2 id="quoteTitle">📄 Presupuesto de Impresiones Ruiz</h2><p>Luz te ayuda a calcularlo; completá los renglones y generá el PDF para enviar.</p>
-    <form id="quoteForm"><div class="quote-grid"><div class="quote-field"><label for="quoteName">Cliente *</label><input id="quoteName" required></div><div class="quote-field"><label for="quotePhone">WhatsApp</label><input id="quotePhone" type="tel" placeholder="387 210-1274"></div><div class="quote-field full"><label for="quoteNote">Observación</label><textarea id="quoteNote" placeholder="Detalles, medidas o plazo"></textarea></div></div>
-      <div class="quote-items"><h3>Ítems del presupuesto</h3><div id="quoteRows"></div><button type="button" class="quote-add" id="quoteAdd">+ Agregar ítem</button></div>
-      <div class="quote-actions"><button type="submit" class="quote-submit">Generar PDF</button></div>
-    </form><div class="quote-result" id="quoteResult"></div>
-  </div>
-</div>
+<div class="quote-modal" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="quoteTitle"><div class="quote-card"><button class="quote-close" type="button" id="quoteClose">Cerrar ✕</button><h2 id="quoteTitle">📄 Cotización de Impresiones Ruiz</h2><p>Elegí el servicio y la cantidad. El precio se calcula con el tarifario; Carlos confirma el pedido y la entrega.</p>
+<form id="quoteForm"><div class="quote-grid"><div class="quote-field"><label for="quoteName">Tu nombre *</label><input id="quoteName" maxlength="80" required></div><div class="quote-field"><label for="quotePhone">Tu WhatsApp (opcional)</label><input id="quotePhone" type="tel" maxlength="30" placeholder="Tu número"></div><div class="quote-field full"><label for="quoteNote">Detalles del trabajo (opcional)</label><textarea id="quoteNote" maxlength="200" placeholder="Medidas, terminación o cuándo lo necesitás"></textarea></div></div><h3>Servicios y cantidades</h3><p class="quote-hint">Impresiones: indicá la cantidad total de caras impresas, no la cantidad de hojas. Doble faz cuenta dos caras por hoja.</p><p class="quote-hint">No incluyas datos sensibles. El archivo se abre mediante un enlace privado que puede compartirse y puede dejar de estar disponible si reinicia el servidor.</p><div id="quoteRows"></div><button type="button" class="quote-add" id="quoteAdd">+ Agregar servicio</button><br><button type="submit" class="quote-submit">Calcular y generar PDF</button></form><div class="quote-result" id="quoteResult" aria-live="polite"></div></div></div>
 <script>
 (function(){
-  var modal=document.getElementById("quoteModal"), open=document.getElementById("belenQuoteOpen"), close=document.getElementById("quoteClose"), rows=document.getElementById("quoteRows"), add=document.getElementById("quoteAdd"), form=document.getElementById("quoteForm"), result=document.getElementById("quoteResult");
-  function closeQuote(){if(modal)modal.classList.remove("is-open")}
-  function addRow(desc,qty,unit){var row=document.createElement("div");row.className="quote-row";row.innerHTML='<input class="q-desc" placeholder="Descripción" value="'+(desc||"")+'" required><input class="q-qty" type="number" min="1" step="1" value="'+(qty||1)+'" required><input class="q-unit" type="number" min="0" step="1" placeholder="Precio unitario (ARS)" value="'+(unit||"")+'" required><button type="button" class="quote-remove" aria-label="Quitar ítem">×</button>';row.querySelector(".quote-remove").addEventListener("click",function(){row.remove()});rows.appendChild(row)}
-  if(open)open.addEventListener("click",function(){modal.classList.add("is-open");if(!rows.children.length)addRow()});if(close)close.addEventListener("click",closeQuote);if(modal)modal.addEventListener("click",function(e){if(e.target===modal)closeQuote()});if(add)add.addEventListener("click",function(){addRow()});
-  if(form)form.addEventListener("submit",async function(e){e.preventDefault();var items=[];rows.querySelectorAll(".quote-row").forEach(function(row){items.push({descripcion:row.querySelector(".q-desc").value.trim(),cantidad:Number(row.querySelector(".q-qty").value),precio_unit:Number(row.querySelector(".q-unit").value)})});if(!items.length)return;var payload={nombre:document.getElementById("quoteName").value.trim(),telefono:document.getElementById("quotePhone").value.trim(),nota:document.getElementById("quoteNote").value.trim(),items:items};result.classList.add("is-visible");result.textContent="Generando presupuesto…";try{var r=await fetch("/api/presupuesto",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}),d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"No se pudo generar");var wa="Hola, te envío el presupuesto de Impresiones Ruiz. Total: $"+Number(d.total).toLocaleString("es-AR")+" ARS. PDF: "+d.pdf_url;var phone=(payload.telefono||"").replace(/[^0-9]/g,"");if(phone.length===10)phone="549"+phone;result.innerHTML="Presupuesto generado. Total: $"+Number(d.total).toLocaleString("es-AR")+" ARS<br><a href='"+d.pdf_url+"' target='_blank'>Abrir o descargar PDF</a>"+(payload.telefono?"<br><button type='button' class='quote-wa quote-send' id='quoteSend'>Confirmar y enviar por WhatsApp</button>":"");if(payload.telefono){document.getElementById("quoteSend").addEventListener("click",async function(){var btn=this;btn.disabled=true;btn.textContent="Registrando envío…";try{var sr=await fetch("/api/presupuesto/"+d.quote_id+"/enviar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({telefono:payload.telefono,total:d.total})}),sd=await sr.json();if(!sr.ok||!sd.ok)throw new Error(sd.error||"No se pudo registrar");btn.textContent="✅ Envío confirmado";result.insertAdjacentHTML("beforeend","<br>El PDF quedó confirmado para enviarse al WhatsApp indicado.")}catch(x){btn.disabled=false;btn.textContent="Confirmar y enviar por WhatsApp";alert("No se pudo registrar el envío. Revisá el número e intentá nuevamente.")}})}}catch(err){result.textContent="No se pudo generar el PDF. Revisá los datos e intentá nuevamente."}})
-})();
-</script>
+ const modal=document.getElementById('quoteModal'),open=document.getElementById('belenQuoteOpen'),close=document.getElementById('quoteClose'),rows=document.getElementById('quoteRows'),form=document.getElementById('quoteForm'),result=document.getElementById('quoteResult');
+ const opts=[['','Elegí un servicio'],['Impresión A4 blanco y negro por faz','Impresión A4 blanco y negro · por faz'],['Impresión A4 color por faz','Impresión A4 color · por faz'],['Anillado','Anillado · por unidad'],['A4 autoadhesivo fotográfico','A4 autoadhesivo fotográfico · por hoja'],['Foto Mitsubishi 10x15','Foto Mitsubishi 10×15 · unidad'],['Foto Mitsubishi 13x18','Foto Mitsubishi 13×18 · unidad'],['Foto Mitsubishi 15x15','Foto Mitsubishi 15×15 · unidad'],['Foto Mitsubishi 15x20','Foto Mitsubishi 15×20 · unidad'],['Foto Mitsubishi 20x30','Foto Mitsubishi 20×30 · unidad'],['Foto Mitsubishi A4','Foto Mitsubishi A4 · unidad'],['Foto Kodak 10x15','Foto Kodak 10×15 · unidad'],['Foto Kodak 15x15','Foto Kodak 15×15 · unidad'],['Foto Kodak 15x20','Foto Kodak 15×20 · unidad'],['Foto Inkjet 10x15','Foto Inkjet 10×15 · unidad'],['Foto Inkjet 13x18','Foto Inkjet 13×18 · unidad'],['Foto Inkjet 15x15','Foto Inkjet 15×15 · unidad'],['Foto Inkjet 15x20','Foto Inkjet 15×20 · unidad'],['Foto Inkjet A4','Foto Inkjet A4 · unidad'],['Volantes','Volantes · 500 o 1.000 unidades'],['Tarjetas personales','Tarjetas personales · 50 o 100 unidades']];
+ function addRow(){if(rows.children.length>=6){alert('Podés agregar hasta 6 servicios.');return}const row=document.createElement('div');row.className='quote-row';const a=document.createElement('div'),b=document.createElement('div'),sel=document.createElement('select'),qty=document.createElement('input'),remove=document.createElement('button');a.innerHTML='<label>Servicio</label>';b.innerHTML='<label>Cantidad</label>';opts.forEach(x=>sel.add(new Option(x[1],x[0])));sel.required=true;sel.setAttribute('aria-label','Servicio');qty.type='number';qty.min='1';qty.max='10000';qty.step='1';qty.value='1';qty.required=true;qty.setAttribute('aria-label','Cantidad');remove.type='button';remove.className='quote-remove';remove.setAttribute('aria-label','Quitar servicio');remove.textContent='×';remove.onclick=()=>row.remove();a.append(sel);b.append(qty);row.append(a,b,remove);rows.append(row)}
+ [open,document.getElementById('quoteOpen'),document.getElementById('quoteOpenContact')].forEach(btn=>{if(btn)btn.onclick=()=>modal.classList.add('is-open')});close.onclick=()=>modal.classList.remove('is-open');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('is-open')};document.getElementById('quoteAdd').onclick=addRow;addRow();
+ form.onsubmit=async e=>{e.preventDefault();let items=[...rows.querySelectorAll('.quote-row')].map(r=>({descripcion:r.querySelector('select').value,cantidad:Number(r.querySelector('input').value)}));if(!items.length){result.textContent='Agregá al menos un servicio.';return}let payload={nombre:document.getElementById('quoteName').value.trim(),telefono:document.getElementById('quotePhone').value.trim(),nota:document.getElementById('quoteNote').value.trim(),items};result.textContent='Calculando…';try{let r=await fetch('/api/presupuesto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}),d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'No se pudo calcular.');result.textContent='Presupuesto para revisar: $'+Number(d.total).toLocaleString('es-AR')+' ARS. Entrega y disponibilidad a confirmar. ';const a=document.createElement('a');a.href=d.pdf_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Abrir PDF';result.append(a);const note=document.createElement('p');note.textContent='No se envió por WhatsApp ni se confirmó el pedido. Podés descargar el PDF y enviarlo manualmente.';result.append(note)}catch(err){result.textContent=err.message+' Para otros trabajos, consultanos por WhatsApp.'}};
+})();</script>
 '''
-    html = html.replace('</body>', location_ui + quote_ui + '</body>', 1)
+    # El template vigente trae su propio modal anterior. Reemplazar ese bloque,
+    # sin dejar IDs duplicados ni dos formularios y handlers compitiendo.
+    legacy_start = html.find('<style>\n.belen-quote-open{')
+    legacy_end_marker = '</script>'
+    if legacy_start >= 0:
+        legacy_end = html.find(legacy_end_marker, legacy_start)
+        if legacy_end < 0 or 'id="quoteModal"' not in html[legacy_start:legacy_end]:
+            app.logger.error("No se pudo identificar el formulario antiguo de presupuestos")
+        else:
+            html = html[:legacy_start] + quote_ui + html[legacy_end + len(legacy_end_marker):]
+    else:
+        html = html.replace('</body>', quote_ui + '</body>', 1)
+    html = html.replace('</body>', location_ui + '</body>', 1)
     # Replace the poster/carousel with a lightweight, always-visible price list.
     html = re.sub(r'<img class="reference"[^>]*>', '<header class="fast-header"><p>IMPRESIONES RUIZ · SALTA</p><h1>Precios claros, impresión fácil</h1><p>Elegí tu trabajo y consultanos por WhatsApp.</p></header>', html, count=1)
     static_prices = r'''<section class="prices-overlay fast-prices" aria-label="Lista de precios de Impresiones Ruiz">
@@ -1145,6 +1149,19 @@ def _quote_catalog_item(description, quantity, supplied_unit):
     qty = max(1.0, float(quantity or 1))
     supplied = max(0.0, float(supplied_unit or 0))
 
+    # Solo servicios con identificadores inequívocos del formulario público.
+    # Evita que una descripción adicional termine cotizada como trabajo más barato.
+    allowed = {
+        "impresión a4 blanco y negro por faz", "impresión a4 color por faz",
+        "anillado", "a4 autoadhesivo fotográfico", "volantes", "tarjetas personales", "libro pdf blanco y negro por faz", "libro pdf color por faz",
+        *{f"foto mitsubishi {size}" for size in ("10x15", "13x18", "15x15", "15x20", "20x30", "a4")},
+        *{f"foto kodak {size}" for size in ("10x15", "15x15", "15x20")},
+        *{f"foto inkjet {size}" for size in ("10x15", "13x18", "15x15", "15x20", "a4")},
+    }
+    if text not in allowed:
+        raise ValueError("Servicio no disponible para cotización automática; consultá con Impresiones Ruiz.")
+    if text.startswith("libro pdf"):
+        raise ValueError("Los libros PDF y descuentos por volumen requieren confirmación de Impresiones Ruiz.")
     # Productos vendidos por paquete o volumen publicado.
     if "volante" in text:
         if qty == 500:
@@ -1221,8 +1238,8 @@ def _quote_catalog_item(description, quantity, supplied_unit):
                 return qty, float(price)
         raise ValueError("No hay precio publicado para ese tamaño de plastificado; consultá antes de presupuestar.")
 
-    # Para trabajos no publicados conserva el valor confirmado manualmente.
-    return qty, supplied
+    # No aceptar importes indicados por un visitante como si fueran oficiales.
+    raise ValueError("No hay un precio automático confirmado para este trabajo. Consultá con Impresiones Ruiz.")
 
 
 def _make_quote_pdf(payload, quote_id, path):
@@ -1235,14 +1252,22 @@ def _make_quote_pdf(payload, quote_id, path):
     from xml.sax.saxutils import escape
 
     items = payload.get("items") or []
+    if not isinstance(items, list) or not 1 <= len(items) <= 6:
+        raise ValueError("Agregá entre 1 y 6 ítems por presupuesto.")
     normalized = []
     for raw in items:
-        description = str(raw.get("descripcion", raw.get("description", "Trabajo de impresión"))).strip() or "Trabajo de impresión"
-        supplied_qty = float(raw.get("cantidad", raw.get("quantity", 1)) or 1)
-        supplied_unit = float(raw.get("precio_unit", raw.get("unit_price", 0)) or 0)
-        qty, unit = _quote_catalog_item(description, supplied_qty, supplied_unit)
-        if qty <= 0 or unit < 0:
-            raise ValueError("Cantidad o precio inválido")
+        if not isinstance(raw, dict):
+            raise ValueError("El detalle del trabajo no es válido.")
+        description = str(raw.get("descripcion", raw.get("description", ""))).strip()
+        if not description or len(description) > 140:
+            raise ValueError("Ingresá una descripción de hasta 140 caracteres.")
+        try:
+            supplied_qty = float(raw.get("cantidad", raw.get("quantity", 0)))
+        except (TypeError, ValueError, OverflowError):
+            raise ValueError("Ingresá una cantidad entera válida.")
+        if not math.isfinite(supplied_qty) or not supplied_qty.is_integer() or not 1 <= supplied_qty <= 10000:
+            raise ValueError("Ingresá una cantidad entera entre 1 y 10.000.")
+        qty, unit = _quote_catalog_item(description, supplied_qty, 0)
         normalized.append({"descripcion": description, "cantidad": qty, "precio_unit": unit, "subtotal": qty * unit})
     total = sum(item["subtotal"] for item in normalized)
     nombre = str(payload.get("nombre", "Cliente")).strip() or "Cliente"
@@ -1258,7 +1283,7 @@ def _make_quote_pdf(payload, quote_id, path):
     W, H = A4
     overlay_path = str(Path(path).with_suffix(".overlay.pdf"))
     c = canvas.Canvas(overlay_path, pagesize=A4)
-    now = datetime.now().strftime("%d/%m/%Y %H:%M hs")
+    now = datetime.now(ZoneInfo("America/Argentina/Salta")).strftime("%d/%m/%Y %H:%M hs")
 
     def money(value):
         return _money(value)
@@ -1271,11 +1296,22 @@ def _make_quote_pdf(payload, quote_id, path):
             text = text[:-1]
         return text + "…"
 
-    # Page 1: conservar el encabezado/logo de la plantilla y reemplazar todos los datos variables.
-    c.setFillColor(colors.white)
-    c.rect(390, 700, 175, 135, fill=1, stroke=0)
-    c.rect(55, 300, 500, 405, fill=1, stroke=0)
-    c.rect(55, 0, 500, 320, fill=1, stroke=0)
+    # Reconstruir el encabezado de la plantilla: nunca copiar contenido histórico.
+    # El logo se obtiene de la plantilla oficial y no se trasladan datos ni enlaces.
+    template_reader = PdfReader(str(template))
+    logo = next((img.data for img in template_reader.pages[0].images if img.image.size == (400, 400)), None)
+    if not logo:
+        raise ValueError("La plantilla oficial no contiene el logo esperado.")
+    from reportlab.lib.utils import ImageReader
+    c.drawImage(ImageReader(io.BytesIO(logo)), 65, 715, width=64, height=64, preserveAspectRatio=True, mask="auto")
+    c.setFillColor(blue)
+    c.setFont("Helvetica-Bold", 15)
+    c.drawString(145, 797, "IMPRESIONES RUIZ")
+    c.setFillColor(dark)
+    c.setFont("Helvetica", 8.5)
+    c.drawString(145, 781, "Chacabuco 470, Salta Capital")
+    c.drawString(145, 765, "WhatsApp: +54 9 387 210-1274")
+    c.drawString(145, 749, "impr.ruiz@gmail.com")
     c.setFillColor(blue)
     c.setFont("Helvetica-Bold", 16)
     c.drawRightString(540, 790, "PRESUPUESTO")
@@ -1300,13 +1336,13 @@ def _make_quote_pdf(payload, quote_id, path):
     c.rect(65, 650, 475, 18, fill=1, stroke=0)
     c.setFillColor(colors.HexColor("#2E7D32"))
     c.setFont("Helvetica", 8.5)
-    c.drawString(74, 656, "Pedido preparado por Luz — Imprenta Ruiz")
+    c.drawString(74, 656, "Solicitud de presupuesto — Impresiones Ruiz")
     c.setFillColor(pale_green)
     c.rect(65, 628, 475, 18, fill=1, stroke=0)
     c.setFillColor(colors.HexColor("#2E7D32"))
     c.drawString(74, 634, "Entrega y disponibilidad: confirmar con Imprenta Ruiz")
 
-    x0, x1, x2, x3, x4 = 65, 360, 420, 490, 540
+    x0, x1, x2, x3, x4 = 65, 330, 380, 455, 540
     y = 600
     c.setFillColor(blue)
     c.rect(65, y, 475, 25, fill=1, stroke=0)
@@ -1314,8 +1350,8 @@ def _make_quote_pdf(payload, quote_id, path):
     c.setFont("Helvetica-Bold", 8.5)
     c.drawString(73, y + 9, "Descripción")
     c.drawRightString(x2 - 8, y + 9, "Cant.")
-    c.drawRightString(x3 - 8, y + 9, "P. Unit. (ARS)")
-    c.drawRightString(x4 - 8, y + 9, "Subtotal (ARS)")
+    c.drawRightString(x3 - 8, y + 9, "Unitario")
+    c.drawRightString(x4 - 8, y + 9, "Subtotal")
     row_y = y - 24
     c.setFont("Helvetica", 8)
     for index, item in enumerate(normalized[:10]):
@@ -1324,7 +1360,7 @@ def _make_quote_pdf(payload, quote_id, path):
         c.setStrokeColor(colors.HexColor("#CFD8DC"))
         c.rect(65, row_y, 475, 24, fill=0, stroke=1)
         c.setFillColor(dark)
-        c.drawString(73, row_y + 8, fit_text(item["descripcion"], 278, size=7.8))
+        c.drawString(73, row_y + 8, fit_text(item["descripcion"], 245, size=7.8))
         q = str(int(item["cantidad"])) if float(item["cantidad"]).is_integer() else str(item["cantidad"])
         c.drawRightString(x2 - 8, row_y + 8, q)
         c.drawRightString(x3 - 8, row_y + 8, money(item["precio_unit"]))
@@ -1335,7 +1371,7 @@ def _make_quote_pdf(payload, quote_id, path):
     c.line(360, row_y - 5, 540, row_y - 5)
     c.setFillColor(dark)
     c.setFont("Helvetica", 9)
-    c.drawRightString(470, row_y - 22, "TOTAL (ARS)")
+    c.drawString(360, row_y - 22, "TOTAL")
     c.setFillColor(blue)
     c.setFont("Helvetica-Bold", 13)
     c.drawRightString(535, row_y - 22, money(total))
@@ -1347,7 +1383,7 @@ def _make_quote_pdf(payload, quote_id, path):
     c.setFillColor(dark)
     c.setFont("Helvetica", 8.5)
     c.drawString(80, 392, "Los precios unitarios y subtotales fueron calculados según la lista oficial de Imprenta Ruiz.")
-    c.drawString(80, 376, "Para confirmar, revisá el detalle y respondé por WhatsApp o tocá el botón azul de Luz.")
+    c.drawString(80, 376, "Presupuesto para revisar; disponibilidad y fecha de entrega a confirmar.")
     c.setFillColor(blue)
     c.setFont("Helvetica-Bold", 11)
     c.drawString(80, 354, "Total del presupuesto: " + money(total))
@@ -1389,12 +1425,13 @@ def _make_quote_pdf(payload, quote_id, path):
     c.drawCentredString(W / 2, 448, "Gracias por elegir Imprenta Ruiz")
     c.save()
 
-    base_reader = PdfReader(str(template))
+    # El PDF de la plantilla contiene datos personales y enlaces viejos en sus
+    # objetos internos. Publicar solo páginas nuevas: no superponer ni copiar.
     over_reader = PdfReader(overlay_path)
     writer = PdfWriter()
-    for index, base_page in enumerate(base_reader.pages[:2]):
-        base_page.merge_page(over_reader.pages[index])
-        writer.add_page(base_page)
+    for page in over_reader.pages:
+        page.pop("/Annots", None)
+        writer.add_page(page)
     with open(path, "wb") as output:
         writer.write(output)
     try:
@@ -1417,7 +1454,9 @@ def api_presupuesto():
     path = os.path.join(QUOTE_DIR, quote_id + ".pdf")
     try:
         total = _make_quote_pdf(payload, quote_id, path)
-    except Exception as exc:
+    except ValueError as exc:
+        return _quote_cors(jsonify({"error": str(exc)})), 400
+    except Exception:
         app.logger.exception("No se pudo generar el presupuesto")
         return _quote_cors(jsonify({"error": "No se pudo generar el PDF."})), 500
     response = jsonify({"ok": True, "quote_id": quote_id, "total": total,
@@ -1440,28 +1479,10 @@ def api_presupuesto_pdf(quote_id):
 
 @app.route("/api/presupuesto/<quote_id>/enviar", methods=["POST", "OPTIONS"])
 def api_presupuesto_enviar(quote_id):
-    """Registra el envío del PDF después de la confirmación del cliente."""
+    """El envío automático no está operativo; no encolar ni afirmar que se envió."""
     if request.method == "OPTIONS":
         return _quote_cors(jsonify({"ok": True}))
-    if not re.fullmatch(r"P-[0-9]{8}-[0-9]{6}-[A-F0-9]{4}", quote_id):
-        return _quote_cors(jsonify({"error": "Presupuesto no encontrado."})), 404
-    payload = request.get_json(silent=True) or {}
-    phone = _normalize_quote_phone(payload.get("telefono", payload.get("phone", "")))
-    if not phone:
-        return _quote_cors(jsonify({"error": "Ingresá un WhatsApp argentino válido."})), 400
-    path = os.path.join(QUOTE_DIR, quote_id + ".pdf")
-    if not os.path.isfile(path):
-        return _quote_cors(jsonify({"error": "El PDF ya no está disponible."})), 404
-    with sqlite3.connect(QUOTE_DB) as db:
-        row = db.execute("SELECT pdf_url, total, status FROM quote_sends WHERE quote_id=?", (quote_id,)).fetchone()
-        if row and row[2] in ("pending", "claimed", "sent"):
-            return _quote_cors(jsonify({"ok": True, "status": row[2], "message": "El presupuesto ya está en proceso de envío."}))
-        pdf_url = request.host_url.rstrip("/") + "/api/presupuesto/" + quote_id + ".pdf"
-        now = datetime.utcnow().isoformat(timespec="seconds")
-        db.execute("INSERT OR REPLACE INTO quote_sends(quote_id,phone,pdf_url,total,status,created,claimed,sent,error) VALUES(?,?,?,?,?,?,?,?,?)",
-                   (quote_id, phone, pdf_url, float(payload.get("total", 0) or 0), "pending", now, "", "", ""))
-        db.commit()
-    return _quote_cors(jsonify({"ok": True, "status": "pending", "message": "Presupuesto confirmado y en cola de envío por WhatsApp."}))
+    return _quote_cors(jsonify({"error": "El envío automático por WhatsApp no está activo. Descargá el PDF y compartilo manualmente."})), 503
 
 
 @app.route("/api/presupuesto/cola", methods=["GET"])
